@@ -124,22 +124,22 @@
     const golfWarmup = [
       { name: "Star Drill", video: "https://www.youtube.com/watch?v=Z0HOjuh8UpU", instruction: "Lateral only.", weight: "", reps: "3x10 each side" },
       { name: "Paloff Press Squat and Lunge Positions", video: "https://www.youtube.com/watch?v=HkDj3qSmO4Y", instruction: "Squat position - facing both directions!", weight: "", reps: "2x10x5 sec" },
-      { name: "Lateral Step Down (Twist)", video: "https://www.youtube.com/watch?v=jMh-ou8tHxM", instruction: "", weight: "", reps: "2x10 (each leg)" },
+      { name: "Dead Bug with Band", video: "https://www.youtube.com/watch?v=GIr7yAb2F1M", instruction: "Core strength and hip flexor activation.", weight: "", reps: "2x8x5 sec", freq: "3x/week" },
       { name: "Monster Walks", video: "", instruction: "", weight: "", reps: "3 side to side and 3 forward" },
       { name: "Row with External Rotator Cuff Activation", video: "https://www.youtube.com/watch?v=uUZQc9-Sxnw", instruction: "Without band around wrist for now.", weight: "", reps: "3x10" },
+      { name: "Wall Sit", video: "", instruction: "Knees and hips at 90 degrees.", weight: "", reps: "5x30 sec hold" },
     ];
 
     const tier1 = [
-      { name: "Star Drill", video: "https://www.youtube.com/watch?v=Z0HOjuh8UpU", instruction: "Lateral only.", weight: "", reps: "3x10 each side" },
-      { name: "Paloff Press Squat and Lunge Positions", video: "https://www.youtube.com/watch?v=HkDj3qSmO4Y", instruction: "Squat position - facing both directions!", weight: "", reps: "2x10x5 sec" },
-      { name: "Lateral Step Down", video: "https://www.youtube.com/watch?v=jMh-ou8tHxM", instruction: "", weight: "", reps: "3x10" },
+      { name: "Pilates Crunch", video: "https://www.youtube.com/watch?v=h9SexccrrwM", instruction: "Super slow.", weight: "", reps: "3x15x3 sec hold", freq: "3x/week" },
+      { name: "Dead Bug", video: "https://www.youtube.com/watch?v=aCt35joy0qY", instruction: "Stay in the range where form is \"perfect\".", weight: "", reps: "2x8x5 sec hold", freq: "3x/week" },
+      { name: "Glute Max Activation", video: "https://www.youtube.com/watch?v=ZNLZOSC6_sM", instruction: "Do these right before the bridges.", weight: "", reps: "5x10 sec hold", freq: "3x/week" },
+      { name: "Bridge Progression", video: "https://www.youtube.com/watch?v=nwcRTOfyQuo", instruction: "Double leg, wide feet, squeeze a ball between the knees. Focus on the pelvic tuck.", weight: "", reps: "2x10x5 sec hold", freq: "3x/week" },
+      { name: "Lateral Step Down (Twist)", video: "https://www.youtube.com/watch?v=jMh-ou8tHxM", instruction: "", weight: "", reps: "2x10 (each leg)" },
       { name: "Bird Dog", video: "https://www.youtube.com/watch?v=dSXPlpLQPUE&t=1s", instruction: "", weight: "", reps: "2x10x10 sec holds" },
-      { name: "Dead Bug", video: "https://www.youtube.com/watch?v=aCt35joy0qY", instruction: "Squeeze ball between knees.", weight: "", reps: "5x60 sec hold" },
       { name: "Shoulder Internal Rotation", video: "https://www.youtube.com/watch?v=qgfQfGGhk-4", instruction: "Heavier resistance than External Rotation.", weight: "", reps: "2x8x5 sec hold" },
       { name: "Bear Crawl", video: "https://www.youtube.com/watch?v=gQEZXKIyvus", instruction: "Forward, backward about 25 ft.", weight: "", reps: "3 rounds" },
-      { name: "Wall Sit", video: "", instruction: "Knees and hips at 90 degrees.", weight: "", reps: "5x30 sec hold" },
-      { name: "Row with External Rotator Cuff Activation", video: "https://www.youtube.com/watch?v=uUZQc9-Sxnw", instruction: "Without band around wrist for now.", weight: "", reps: "3x10" },
-      { name: "ER Chest Press", video: "https://www.youtube.com/watch?v=BR3dSHbZwNI", instruction: "Slow!", weight: "Light resistance band", reps: "3x10" }
+      { name: "ER Chest Press", video: "https://www.youtube.com/watch?v=BR3dSHbZwNI", instruction: "Slow!", weight: "Light resistance band", reps: "3x10" },
     ];
 
     const tier2 = [
@@ -165,6 +165,8 @@
     function extractYouTubeId(url){ try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1);if(u.searchParams.has('v'))return u.searchParams.get('v');const p=u.pathname.split('/').filter(Boolean);const i=p.findIndex(x=>['embed','shorts','live'].includes(x));if(i!==-1&&p[i+1])return p[i+1];return p.pop();}catch{return url;}}
     function embedUrl(yid){return `https://www.youtube-nocookie.com/embed/${yid}?rel=0&modestbranding=1&playsinline=1`;}
 
+    const allItemsCount=()=>golfWarmup.length+tier1.length+tier2.length+tier3.length;
+
     const golfWarmupListEl=document.getElementById('golf-warmup-list');
     const tier1ListEl=document.getElementById('tier1-list');
     const tier2ListEl=document.getElementById('tier2-list');
@@ -186,24 +188,25 @@
         const card=document.createElement('article');
         card.className='card';
         const videoHtml=w.video?`<div class='video-wrap'><iframe src='${embedUrl(yid)}' title='${w.name}' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share' allowfullscreen referrerpolicy='origin-when-cross-origin'></iframe></div>`:'';
-        card.innerHTML=`${videoHtml}<div class='card-body'><div class='name'>${w.name}</div><div class='meta'>${w.weight?`<span class='badge'>Weight: ${w.weight}</span>`:''}${w.reps?`<span class='badge'>Reps: ${w.reps}</span>`:''}</div>${w.instruction?`<div class='instruction'>${w.instruction}</div>`:''}<div class='actions'><div class='checkbox' data-id='${globalIndex}' data-checked='${done}' aria-checked='${done}'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg></div><span class='done'>${done?'Completed today':''}</span></div></div>`;
+        card.innerHTML=`${videoHtml}<div class='card-body'><div class='name'>${w.name}</div><div class='meta'>${w.weight?`<span class='badge'>Weight: ${w.weight}</span>`:''}${w.reps?`<span class='badge'>Reps: ${w.reps}</span>`:''}${w.freq?`<span class='badge'>${w.freq}</span>`:''}</div>${w.instruction?`<div class='instruction'>${w.instruction}</div>`:''}<div class='actions'><div class='checkbox' data-id='${globalIndex}' data-checked='${done}' aria-checked='${done}'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg></div><span class='done'>${done?'Completed today':''}</span></div></div>`;
         containerEl.appendChild(card);
       });
-      containerEl.querySelectorAll('.checkbox').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.id;const s=loadCompleted();const totalItems=golfWarmup.length+tier1.length+tier2.length+tier3.length;if(b.dataset.checked==='true'){s.delete(id);b.dataset.checked='false';b.nextElementSibling.textContent='';}else{s.add(id);b.dataset.checked='true';b.nextElementSibling.textContent='Completed today';}saveCompleted(s);todayPill.textContent=`Today: ${todayKey()} • ${s.size}/${totalItems} done`;}));
+      containerEl.querySelectorAll('.checkbox').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.id;const s=loadCompleted();const totalItems=allItemsCount();if(b.dataset.checked==='true'){s.delete(id);b.dataset.checked='false';b.nextElementSibling.textContent='';}else{s.add(id);b.dataset.checked='true';b.nextElementSibling.textContent='Completed today';}saveCompleted(s);todayPill.textContent=`Today: ${todayKey()} • ${s.size}/${totalItems} done`;}));
     }
 
     function render(){
       const completed=loadCompleted();
-      const totalItems=golfWarmup.length+tier1.length+tier2.length+tier3.length;
+      const totalItems=allItemsCount();
       todayPill.textContent=`Today: ${todayKey()} • ${completed.size}/${totalItems} done`;
-      renderSection(golfWarmup, golfWarmupListEl, 0);
-      renderSection(tier1, tier1ListEl, golfWarmup.length);
-      renderSection(tier2, tier2ListEl, golfWarmup.length+tier1.length);
-      renderSection(tier3, tier3ListEl, golfWarmup.length+tier1.length+tier2.length);
+      let start=0;
+      for(const [items,el] of [[golfWarmup,golfWarmupListEl],[tier1,tier1ListEl],[tier2,tier2ListEl],[tier3,tier3ListEl]]){
+        renderSection(items, el, start);
+        start+=items.length;
+      }
     }
 
     document.getElementById('reset-today').onclick=()=>{localStorage.removeItem(storageKey());render();};
-    document.getElementById('mark-all').onclick=()=>{const totalItems=golfWarmup.length+tier1.length+tier2.length+tier3.length;const s=new Set([...Array(totalItems).keys()].map(i=>String(i)));saveCompleted(s);render();};
+    document.getElementById('mark-all').onclick=()=>{const totalItems=allItemsCount();const s=new Set([...Array(totalItems).keys()].map(i=>String(i)));saveCompleted(s);render();};
 
     render();
   </script>
